@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja" data-template="A" data-layout="05" data-color="04" data-size="normal" data-motion="on" data-world="on" data-character="off" data-companion="none">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10261f">
+<title>西川さんの人生の履歴書｜知識を力に、アイデアを行動に。</title>
+<link rel="icon" href="images/emblem.svg">
+<link rel="stylesheet" href="style.css">
+<script src="story.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">本文へ進む</a>
+<header class="bar">
+ <div class="rail">
+  <a class="brand" href="#top"><svg class="mark" viewBox="0 0 60 52" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1.6"><path d="M2 25v17q15-2 28 6 13-8 28-6V25M6 21v17q12 0 24 8 12-8 24-8V21M10 17v17q12 1 20 10 8-9 20-10V17M30 44V26"/><path d="m10 24 10-9 4 4L34 7l16 17M21 23l3-4m6-7 4 4 3-5M13 29l6-5 11 10 8-9 9 5M38 25l3-4 5 6"/></g><circle cx="19" cy="8" r="3.8" fill="currentColor" stroke="none"/></svg> 人生の履歴書</a>
+  <nav aria-label="三篇の目次">
+    <a href="#chapter-1"><i>01</i>出会い</a>
+    <a href="#chapter-2"><i>02</i>知識と行動</a>
+    <a href="#chapter-3"><i>03</i>これから</a>
+  </nav>
+  <div class="tools">
+    <button id="motion" aria-label="動きを止める" title="動きを止める"><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3.5" d="M8 5v14M16 5v14"/></svg> <svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M7 4v16l13-8z"/></svg></button>
+    <button id="prefs" aria-expanded="false" aria-controls="settings"><svg aria-hidden="true" class="icon settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h6m4 0h10M2 18h11m4 0h5M2 12h2m4 0h14"/><circle cx="10" cy="6" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg> 表示設定 <svg aria-hidden="true" class="icon chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+ </div>
+ <div id="settings" hidden>
+  <div class="settingTitle"><strong>文字の大きさ</strong><button id="hideSettings" aria-label="設定を閉じる"><svg aria-hidden="true" class="icon cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+  <div class="sizes" role="group" aria-label="文字の大きさ"><button data-font="normal" aria-pressed="true">標準</button><button data-font="large" aria-pressed="false">大</button><button data-font="xlarge" aria-pressed="false">特大</button></div>
+  <label><input id="movement" type="checkbox" checked>動きをつける</label>
+  <label><input id="world" type="checkbox" checked>時代の出来事を表示</label>
+  <button id="print"><svg aria-hidden="true" class="icon print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V2h12v6M6 17H2V8h20v9h-4M6 14h12v8H6zM17 11h1"/></svg> この物語を印刷する</button>
+ </div>
+ <div id="progress"></div>
+</header>
+<main id="main">
+ <section class="hero" aria-labelledby="name">
+  <div class="mountains" aria-hidden="true"></div>
+  <div class="portrait"><img id="portrait" src="images/nishikawa.png" width="1086" height="1448" alt="雪の街のベンチに腰掛ける西川さんの提供画像" fetchpriority="high"><button class="zoom" data-image="portrait" aria-label="西川さんの表紙画像を全体で見る"><svg aria-hidden="true" class="icon lens" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.3" cy="10.3" r="7"/><path d="m15.5 15.5 6 6M7 10.3h6.6M10.3 7v6.6"/></svg></button></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="cover">
+   <div class="trade"><svg class="pine" viewBox="0 0 84 28" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.25" stroke-linecap="round"><path d="M1 24Q30 15 80 13M16 20 5 13m18 5L10 8m20 9L19 6m19 10L29 4m16 11L39 3m14 11L48 5m11 9-3-9m8 9 1-7m4 6 5-6M21 19l-9 7m18-9-10 9m19-10-11 9m18-10-9 9m17-10-8 10m14-10-6 9m11-10-2 8m8-8 2 6"/><path d="m10 21-8-4m15 3L3 10m25 8L15 4m21 12L26 2m19 13L34 2m18 12L44 3m16 11L52 3m10 11-1-9M27 18l-12 9m23-11L23 27m22-12L32 27m21-13L42 26m17-12-8 10m12-11-6 10m11-10-1 7m6-7 5 4m-3-4 7-3" stroke-width=".85"/></svg><span>和歌山県出身</span></div>
+   <h1 id="name">西川<small>さん</small></h1>
+   <p class="motto">知識を力に、<br>アイデアを行動に。</p>
+   <p class="prologue">豊かな発想と、今も変わらぬ行動力。<br>40年ほどのお付き合いを通して、<br>私が知る西川さんの素顔を綴ります。</p>
+   <a class="begin" href="#chapter-1"><svg aria-hidden="true" class="icon book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5q5-1 10 2 5-3 10-2v14q-5-1-10 2-5-3-10-2zM12 7v14"/></svg> 物語を読む <svg aria-hidden="true" class="icon down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v19m-7-7 7 7 7-7"/></svg></a>
+  </div>
+ </section>
+ <section class="origin" id="chapter-1" aria-labelledby="birth">
+  <div class="page origin-layout">
+   <div class="origin-copy" data-enter="right">
+    <div class="part"><i>01</i><span>第一篇</span>ふるさとと出会い</div>
+    <h2 id="birth">ふるさとは、和歌山。<br>出会いから、40年。</h2>
+    <p class="homeland">西川さんのご出身は、和歌山県です。</p>
+    <p>知人の紹介で西川さんと知り合ってから、かれこれ40年になります。年齢を重ねた今も、そのバイタリティーは健在です。お会いするたびに、前向きな姿勢と行動力に触れ、私まで元気をいただいています。</p>
+    <p>豊富な知識をお持ちで、話題の中には、私には思いもつかないようなアイデアが次々と登場します。お話をしていると時間があっという間に過ぎ、別れ際には「今日もよい時間を過ごせた」と、充実した気持ちになります。</p>
+   </div>
+   <figure class="onsen" data-enter="reveal">
+    <div class="art"><img id="nachi" src="images/nachi.webp" alt="和歌山の那智の滝と青岸渡寺の三重塔を描いた風景画" width="1536" height="1024" decoding="sync"><button class="zoom" data-image="nachi" aria-label="那智の滝の風景画を拡大して見る"><svg aria-hidden="true" class="icon lens" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.3" cy="10.3" r="7"/><path d="m15.5 15.5 6 6M7 10.3h6.6M10.3 7v6.6"/></svg></button></div>
+    <figcaption>和歌山・那智の滝を描いたイメージ画</figcaption>
+   </figure>
+  </div>
+ </section>
+ <section class="work" id="chapter-2" aria-labelledby="career">
+  <div class="page">
+   <div class="work-heading" data-enter="left">
+    <div class="part"><i>02</i><span>第二篇</span>知識と行動力</div>
+    <h2 id="career"><span>不動産の知識と、</span><wbr><span>抜群の行動力。</span></h2>
+   </div>
+   <figure class="city" data-enter="unroll">
+    <div class="art"><img id="kumano" src="images/kumano.webp" alt="朝の光が差し込む杉並木と、奥へ続く熊野古道・大門坂の石畳を描いた風景画" width="1838" height="856" decoding="sync"><button class="zoom" data-image="kumano" aria-label="熊野古道の風景画を拡大して見る"><svg aria-hidden="true" class="icon lens" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.3" cy="10.3" r="7"/><path d="m15.5 15.5 6 6M7 10.3h6.6M10.3 7v6.6"/></svg></button></div>
+    <figcaption>和歌山・熊野古道を描いたイメージ画</figcaption>
+   </figure>
+   <div class="years">
+    <div class="age" data-enter="rise"><strong>40</strong><span>年ほど</span><small>お付き合いを重ねて</small></div>
+    <div class="work-copy" data-enter="right">
+     <p>西川さんがとりわけ深い知識をお持ちなのが、<em>不動産の分野</em>です。一般には広く出回らない不動産情報の収集にも精通され、地方裁判所が扱う不動産競売の情報についても、詳しくご存じです。</p>
+     <p>知識の豊かさに加えて、<em>抜群の行動力</em>を備えておられることも、西川さんの大きな魅力です。アイデアを語るときの熱意や、実際に行動へ移す力から、今も活躍を続けておられる理由が伝わってきます。</p>
+    </div>
+   </div>
+   <aside class="era" aria-label="時代の出来事">
+    <div class="era-title"><svg aria-hidden="true" class="icon book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5q5-1 10 2 5-3 10-2v14q-5-1-10 2-5-3-10-2zM12 7v14"/></svg> 時代の出来事</div>
+    <div class="era-dates" role="group" aria-label="出来事の年を選ぶ"><button aria-pressed="true" data-year="1964">1964年</button><button aria-pressed="false" data-year="1972">1972年</button><button aria-pressed="false" data-year="2004">2004年</button></div>
+    <div class="events" aria-live="polite">
+     <p data-event="1964">東海道新幹線が開業。東京と大阪を結ぶ新しい鉄道の時代に。<a href="https://www.westjr.co.jp/press/article/items/240723_04_press_Sanyoshinkansen50thinTeppaku.pdf#page=2" target="_blank" rel="noopener noreferrer">JR西日本<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M6 4h14v14"/></svg></a></p>
+     <p data-event="1972" hidden>山陽新幹線が新大阪から岡山まで開通しました。<a href="https://www.westjr.co.jp/press/article/items/240723_04_press_Sanyoshinkansen50thinTeppaku.pdf#page=2" target="_blank" rel="noopener noreferrer">JR西日本<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M6 4h14v14"/></svg></a></p>
+     <p data-event="2004" hidden>「紀伊山地の霊場と参詣道」が世界遺産に登録されました。<a href="https://www.wakayama-kanko.or.jp/spots/detail_501.html" target="_blank" rel="noopener noreferrer">和歌山県公式観光サイト<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M6 4h14v14"/></svg></a></p>
+    </div>
+   </aside>
+  </div>
+ </section>
+ <section class="legacy" id="chapter-3" aria-labelledby="family">
+  <div class="page">
+   <div class="legacy-head" data-enter="rise">
+    <div class="part"><i>03</i><span>第三篇</span>今とこれから</div>
+    <h2 id="family">会うたびに、<wbr><span>これからの力を。</span></h2>
+   </div>
+   <div class="legacy-body" data-enter="rise">
+    <p>長いお付き合いの中で、私が変わらず感じているのは、西川さんとお話しする楽しさです。新しい見方に気づかされ、知らなかったことを教わる。そのひとときが、私にとって大切な刺激になっています。</p>
+    <p>年齢を重ねても、知識と経験を生かし、自ら動き続ける西川さん。そのお姿に、私も「まだまだできることがある」と励まされます。</p>
+   </div>
+   <div class="afterword" data-enter="letter">
+    <img src="images/sprig.png" width="600" height="303" alt="" aria-hidden="true">
+    <h3>これからも、<wbr><span>お会いできる日を楽しみに。</span></h3>
+    <p>これからも、お元気なお姿と、<br>思いがけないアイデアに出会えることを<br><strong>楽しみにしています。</strong></p>
+
+   </div>
+  </div>
+ </section>
+</main>
+<footer><div class="foot">
+ <a href="#top" class="brand"><svg class="mark" viewBox="0 0 60 52" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1.6"><path d="M2 25v17q15-2 28 6 13-8 28-6V25M6 21v17q12 0 24 8 12-8 24-8V21M10 17v17q12 1 20 10 8-9 20-10V17M30 44V26"/><path d="m10 24 10-9 4 4L34 7l16 17M21 23l3-4m6-7 4 4 3-5M13 29l6-5 11 10 8-9 9 5M38 25l3-4 5 6"/></g><circle cx="19" cy="8" r="3.8" fill="currentColor" stroke="none"/></svg> 人生の履歴書</a>
+ <button id="read"><svg aria-hidden="true" class="icon book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5q5-1 10 2 5-3 10-2v14q-5-1-10 2-5-3-10-2zM12 7v14"/></svg> 原文を読む</button>
+ <a href="#top" class="back">表紙に戻る<svg aria-hidden="true" class="icon up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V3m-7 7 7-7 7 7"/></svg></a>
+</div></footer>
+<dialog id="viewer" aria-labelledby="caption">
+ <div class="dialog-rail"><span id="caption"></span><button class="close"><svg aria-hidden="true" class="icon cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg> 閉じる</button></div>
+ <div class="magnified"><button id="closer" aria-pressed="false" aria-label="画像をさらに拡大"><img alt=""></button></div>
+</dialog>
+<dialog id="original" aria-labelledby="source">
+ <div class="dialog-rail"><span id="source">原文</span><button class="close"><svg aria-hidden="true" class="icon cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg> 閉じる</button></div>
+ <div class="transcript">西川さん
+
+知人を通じて知り合ってから、40年ほど立ちますが、
+現在もバイタリティーあふれる方で、合う度に活力を感じています。
+
+知識がとても豊富で、思いつかないようなアイデアを話されます、
+話していると、時間が早く立ち充実感を感じます。
+
+特に不動産関連の知識が豊富で、しかも行動力抜群なので
+後期高齢者を過ぎても、活躍され続けている人柄を感じながら話しています。
+
+公に出ない不動産情報を集めることに、精通されている方。
+
+又、地方裁判所が管轄する不動産競売情報等も熟知されています。
+
+【追加】
+出身は和歌山県。</div>
+</dialog>
+</body>
+</html>
