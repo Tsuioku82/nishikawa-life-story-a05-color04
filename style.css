@@ -27,7 +27,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ffc5
 [hidden],[data-world=off] .era,[data-motion=on] .play,[data-motion=off] .pause{display:none!important}
 .skip{position:fixed;z-index:20;top:-9rem;padding:.7em;background:#fff;color:var(--paper)}
 .skip:focus{top:5px}
-.bar{position:sticky;top:0;background:#0c231cfa;z-index:10;box-shadow:inset 0 -1px #ceb47759;color:var(--ink)}
+.bar{position:sticky;top:0;background:#0c231c;z-index:10;box-shadow:inset 0 -1px #ceb47759;color:var(--ink)}
 .rail,.foot{width:min(91%,1580px);margin:auto;display:flex;align-items:center;justify-content:space-between;height:var(--bar);gap:18px}
 .brand,nav a,.begin,.back{display:inline-flex;align-items:center;text-decoration:none;min-height:44px}
 .brand{font-size:clamp(21px,1.62vw,28px);font-weight:600;letter-spacing:.13em;gap:14px;white-space:nowrap}
